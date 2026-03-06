@@ -138,12 +138,12 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'name' => 'required',
-            'sku' => 'required',
-            'category_id' => 'required',
-            'supplier_id' => 'required',
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'name' => 'required|string|max:255',
+            'sku' => 'required|string|max:100|unique:products,sku',
+            'category_id' => 'required|exists:categories,id',
+            'supplier_id' => 'required|exists:categories,id',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
             'description' => 'nullable|string'
         ]);
 

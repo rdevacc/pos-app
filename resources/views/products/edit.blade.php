@@ -22,6 +22,17 @@
 
         <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
 
+             @if ($errors->any())
+                <div class="mb-4 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg">
+                    <strong>Terjadi kesalahan:</strong>
+                    <ul class="mt-2 list-disc list-inside text-sm">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <form action="{{ route('products.edit-submit', $product->id) }}" method="POST">
                 @csrf
                 @method('PUT')
@@ -35,18 +46,22 @@
                         </label>
 
                         <select name="category_id"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            class="w-full border {{ $errors->has('category_id') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
 
                             <option value="">Pilih Kategori</option>
 
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}"
-                                    {{ $product->category_id == $category->id ? 'selected' : '' }}>
+                                    {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
                                 </option>
                             @endforeach
 
                         </select>
+
+                        @error('category_id')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
 
@@ -57,18 +72,23 @@
                         </label>
 
                         <select name="supplier_id"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            class="w-full border {{ $errors->has('supplier_id') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
 
                             <option value="">Pilih Supplier</option>
 
                             @foreach ($suppliers as $supplier)
                                 <option value="{{ $supplier->id }}"
-                                    {{ $product->supplier_id == $supplier->id ? 'selected' : '' }}>
+                                    {{ old('supplier_id', $product->supplier_id) == $supplier->id ? 'selected' : '' }}>
                                     {{ $supplier->owner_name }}
                                 </option>
                             @endforeach
 
                         </select>
+
+                        @error('supplier_id')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+
                     </div>
 
 
@@ -80,8 +100,12 @@
 
                         <input type="text"
                             name="name"
-                            value="{{ $product->name }}"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            value="{{ old('name', $product->name) }}"
+                            class="w-full border {{ $errors->has('name') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+
+                        @error('name')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
 
@@ -93,8 +117,13 @@
 
                         <input type="text"
                             name="sku"
-                            value="{{ $product->sku }}"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            value="{{ old('sku', $product->sku) }}"
+                            class="w-full border {{ $errors->has('sku') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                        
+                        @error('sku')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    
                     </div>
 
 
@@ -108,7 +137,12 @@
                             name="price"
                             id="price"
                             value="{{ old('price', $product->price_formatted) }}"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            class="w-full border {{ $errors->has('price') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+
+                        @error('price')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                        
                     </div>
 
 
@@ -120,8 +154,13 @@
 
                         <input type="number"
                             name="stock"
-                            value="{{ $product->stock }}"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+                            value="{{ old('stock', $product->stock) }}"
+                            class="w-full border {{ $errors->has('price') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
+
+                        @error('stock')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+
                     </div>
 
 
@@ -133,8 +172,13 @@
 
                         <textarea name="description"
                             rows="3"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">{{ old('description', $product->description) }}
+                            class="w-full border {{ $errors->has('description') ? 'border-red-500' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">{{ old('description', $product->description) }}
                         </textarea>
+
+                        @error('description')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>                  
+                        @enderror
+
                     </div>
 
                 </div>

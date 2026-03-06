@@ -21,7 +21,7 @@
 @include('partials.navbar')
 
 
-<main id="main-content" class="ml-60 pt-20 p-6 transition-all duration-300">
+<main id="main-content" class="ml-60 bg-blue-300/20 pt-20 p-6 transition-all duration-300">
 
     <div class="max-w-8xl mx-auto">
 

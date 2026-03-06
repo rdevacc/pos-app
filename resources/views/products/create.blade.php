@@ -147,7 +147,9 @@
                         <label class="block text-sm font-medium text-gray-700 mb-1">
                             Stok
                         </label>
-                        <input type="number" name="stock"
+                        <input type="number"
+                            value="{{ old('stock') }}"
+                            name="stock"
                             class="w-full {{ $errors->has('stock') ? 'border-red-500' : 'border-gray-300' }} border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200">
 
                         @error('stock')
@@ -163,11 +165,12 @@
                         </label>
                         <textarea name="description" rows="3"
                             class="w-full {{ $errors->has('description') ? 'border-red-500' : 'border-gray-300' }} border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200"></textarea>
+                    
+                        @error('description')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>                  
+                        @enderror
+                    
                     </div>
-
-                    @error('description')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>                  
-                    @enderror
 
                 </div>
 
